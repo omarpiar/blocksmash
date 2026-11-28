@@ -441,53 +441,56 @@ El proyecto cuenta con 3 niveles con diseños estructurales y curvas de dificult
 
 ## 7. Interfaces de Usuario (UI)
 
-El proyecto cuenta con un sistema integral de interfaces gráficas construidas sobre el sistema `Canvas` y componentes `uGUI` de Unity:
+El proyecto cuenta con un sistema integral de interfaces gráficas totalmente rediseñado con estética de **Terminal de Comando Mecha / Cockpit Arcade Futurista**, alejándose por completo del estilo genérico y minimalista del proyecto base:
 
 ---
 
-### 7.1. Menú Principal (Cyber Neon Theme)
-* **Diseño Visual:** Estilo visual *Cyber Arcade* con fondo azul profundo (`#0c1020`), cuadrícula retroiluminada y logotipo brillante en azul cian.
-* **Componentes:**
-  * **Título:** `BLOCK SMASH 2D` con efecto de resplandor neón.
-  * **Selector de Nivel:** Botones dedicados `[NIVEL 1]`, `[NIVEL 2]` y `[NIVEL 3]` para saltar directamente a la dificultad deseada sin tener que completar los anteriores.
-  * **Botón Jugar Partida:** Inicia la partida normalmente desde el Nivel 1.
-  * **Botón Salir:** Cierra la aplicación de manera segura (`Application.Quit()`).
+### 7.1. Menú Principal (`MainMenu.unity` - Tema Hyper Void Command)
+* **Diseño Visual:** Estilo visual *Sci-Fi Mecha Terminal* con fondo espacio obsidiana (`#0a0d17`), panel central de cabina retroiluminado con halo cian eléctrico (`#00f0ff`) y acentos en dorado solar (`#ffcc32`).
+* **Componentes de la Interfaz:**
+  * **Insignia Superior:** `[ PROTOCOLO DE DEFENSA PLANETARIA // V2.0 ]` en cian brillante.
+  * **Título Principal:** `HYPER VOID` en tipografía dorada de alto impacto con efecto de resplandor.
+  * **Subtítulo Operativo:** `OPERACIÓN BREAKOUT: DESTRUCCIÓN DE ENJAMBRES`.
+  * **Divisor Luminiscente:** Barra horizontal de división con acento neón.
+  * **Selector de Sector (Dificultades):** 3 chips / tarjetas horizontales independientes con códigos cromáticos funcionales:
+    * `[ 01 · FÁCIL ]` en tono verde esmeralda (`#046647`).
+    * `[ 02 · MEDIO ]` en tono ámbar solar (`#99610d`).
+    * `[ 03 · DIFÍCIL ]` en tono carmesí láser (`#8c1a29`).
+  * **Botón de Acción Principal:** `▶ INICIAR CAMPAÑA TOTAL` de ancho extendido y contraste cian (`#0084d1`).
+  * **Botón Secundario:** `✕ ABANDONAR TERMINAL` en grafito oscuro con texto en rosa tenue.
+  * **Leyenda Inferior:** `CONTROLES: [A] [D] / FLECHAS: DESPLAZAMIENTO • ESPACIO: LANZAMIENTO`.
 * **Funcionamiento:** Administrado por `MainMenuManager.cs`.
 
 ![Menú Principal](Assets/Screenshots/MainMenu.png)
 
 ---
 
-### 7.2. Pantalla de Game Over (Dark Crimson Theme)
-* **Diseño Visual:** Atmósfera de advertencia y tensión con tonalidades carmesí y rojo profundo (`#180a10`), que contrasta de manera dramática con el menú principal.
-* **Componentes:**
-  * **Título de Alerta:** `FIN DE LA PARTIDA` en rojo sangre.
-  * **Subtítulo:** `LA PELOTA CAYÓ AL VACÍO`.
-  * **Botón Reintentar Nivel:** Reinicia de inmediato el Nivel 1 para un nuevo intento.
-  * **Botón Menú Principal:** Retorna al menú principal para seleccionar nivel o salir.
-  * **Botón Salir:** Finaliza la ejecución del juego.
+### 7.2. Pantalla de Game Over (`GameOver.unity` - Tema Alerta Crítica)
+* **Diseño Visual:** Atmósfera de emergencia militar y alerta roja con fondo en obsidiana carmesí (`#12080a`), panel de advertencia con borde resplandeciente en rojo de peligro (`#ff2d41`) y banda decorativa superior.
+* **Componentes de la Interfaz:**
+  * **Insignia de Alerta:** `⚠ ALERTA CRÍTICA // LÍNEA DE CONTENCIÓN VIOLADA ⚠` en rojo intenso.
+  * **Título de Emergencia:** `MISIÓN FALLIDA` en tipografía de 50 ptos.
+  * **Diagnóstico de Pérdida:** `LA PELOTA HA CAÍDO AL VACÍO • PALETA DESACTIVADA`.
+  * **Tarjeta de Telemetría:** `DIAGNÓSTICO: REINTENTO INMEDIATO DISPONIBLE` en caja de estado ámbar.
+  * **Botón de Reintento Primario:** `↻ REINTENTAR SECTOR` en carmesí encendido (`#d22332`), recargando el nivel exacto donde se produjo la derrota.
+  * **Botón de Retorno:** `⌂ CENTRO DE COMANDO (MENÚ)` en azul índigo (`#2d375f`).
+  * **Botón de Salida:** `✕ FINALIZAR EJECUCIÓN` en carbón oscuro.
 * **Funcionamiento:** Administrado por `GameOverManager.cs`.
 
 ![Interfaz de Game Over](Assets/Screenshots/GameOver.png)
 
 ---
 
-### 7.3. Nueva Pantalla de Victoria (Golden Emerald Theme)
-* **Diseño Visual:** Ambiente triunfal y festivo con una paleta de colores esmeralda oscuro (`#0a1814`) y dorado brillante (`#ffd700`).
-* **Activación Automática:** Se carga automáticamente cuando el jugador destruye el último bloque del **Nivel 3** mediante la llamada en `GameManager.cs`:
-  ```csharp
-  else if (currentScene == "level03")
-  {
-      SceneManager.LoadScene("Victory");
-  }
-  ```
-* **Componentes:**
-  * **Título Triunfal:** `¡VICTORIA TOTAL!` en tipografía dorada.
-  * **Mensaje:** `¡FELICIDADES! HAS DESTRUIDO TODOS LOS BLOQUES`.
-  * **Botón Jugar de Nuevo:** Reinicia la aventura completa desde el Nivel 1.
-  * **Botón Menú Principal:** Regresa al menú inicial.
-  * **Botón Salir:** Cierra el juego.
-* **Funcionamiento:** Administrado por el nuevo script `VictoryManager.cs`.
+### 7.3. Pantalla de Victoria (`Victory.unity` - Tema Protocolo Cumplido)
+* **Diseño Visual:** Estilo triunfal en verde esmeralda profundo (`#08140e`) con detalles dorados de condecoración (`#ffd700`) y resplandor festivo.
+* **Activación Automática:** Se carga automáticamente cuando el jugador destruye el último bloque del **Nivel 3** mediante la llamada en `GameManager.cs`.
+* **Componentes de la Interfaz:**
+  * **Insignia Triunfal:** `★ SECTORES DESPEJADOS // PROTOCOLO COMPLETADO ★` en oro estelar.
+  * **Título:** `¡VICTORIA TOTAL!` en dorado radiante.
+  * **Mensaje:** `TODAS LAS FORMACIONES DE BLOQUES HAN SIDO DESTRUIDAS`.
+  * **Tarjeta de Evaluación:** `CALIFICACIÓN DE OPERACIÓN: RANGO S · 100% EFICIENCIA`.
+  * **Botones:** `★ JUGAR OTRA VEZ (NIVEL 1)`, `⌂ CENTRO DE COMANDO (MENÚ)` y `✕ FINALIZAR EJECUCIÓN`.
+* **Funcionamiento:** Administrado por `VictoryManager.cs`.
 
 ![Pantalla de Victoria](Assets/Screenshots/Victory.png)
 
